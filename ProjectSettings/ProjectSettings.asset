@@ -688,7 +688,6 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 2
   windowsGamepadBackendHint: 0
-  cloudProjectId: 33b5257f-114c-436f-a2e2-f8aff0d8d375
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
   projectName: My project
