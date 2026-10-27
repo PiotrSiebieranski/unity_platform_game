@@ -11,10 +11,10 @@ TagManager:
   - 
   - Water
   - UI
-  - Ground
+  - Background
+  - Midground
   - Foreground
-  - Props
-  - 
+  - Player
   - 
   - 
   - 
@@ -40,6 +40,18 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 2143912561
+    locked: 0
+  - name: Midground
+    uniqueID: 2628216603
+    locked: 0
+  - name: Foreground
+    uniqueID: 1408652641
+    locked: 0
+  - name: Player and Enemies
+    uniqueID: 3425673291
     locked: 0
   m_RenderingLayers:
   - Default
