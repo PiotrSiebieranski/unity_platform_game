@@ -65,6 +65,14 @@ namespace Game {
             }
         }
 
+        private void LoseLife() {
+            lives--;
+            Debug.LogFormat("Lost a life! Lives: {0}", lives);
+            transform.position = startPosition;
+            rb2D.linearVelocity = Vector2.zero;
+            rb2D.angularVelocity = 0f;
+        }
+
         private void OnTriggerEnter2D(Collider2D col) {
             if (col.CompareTag("Bonus")) {
                 Debug.Log("Bonus");
@@ -74,15 +82,12 @@ namespace Game {
                 Debug.LogFormat("Extra life! Lives: {0}", lives);
                 col.gameObject.SetActive(false);
             } else if (col.CompareTag("Enemy")) {
-                if (transform.position.y > col.transform.position.y) {
+                if (transform.position.y > col.transform.position.y)
                     Debug.Log("Killed an enemy");
-                } else {
-                    lives--;
-                    Debug.LogFormat("Hit by an enemy! Lives: {0}", lives);
-                    transform.position = startPosition;
-                    rb2D.linearVelocity = Vector2.zero;
-                    rb2D.angularVelocity = 0f;
-                }
+                else
+                    LoseLife();
+            } else if (col.CompareTag("FallCollider")) {
+                LoseLife();
             }
         }
     }
