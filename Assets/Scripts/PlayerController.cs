@@ -16,6 +16,7 @@ namespace Game {
         private SpriteRenderer spriteRenderer;
         private Rigidbody2D rb2D;
         private Vector2 startPosition;
+        private int lives = 3;
 
         private void Awake() {
             animator = GetComponent<Animator>();
@@ -68,14 +69,19 @@ namespace Game {
             if (col.CompareTag("Bonus")) {
                 Debug.Log("Bonus");
                 col.gameObject.SetActive(false);
+            } else if (col.CompareTag("Heart")) {
+                lives++;
+                Debug.LogFormat("Extra life! Lives: {0}", lives);
+                col.gameObject.SetActive(false);
             } else if (col.CompareTag("Enemy")) {
                 if (transform.position.y > col.transform.position.y) {
                     Debug.Log("Killed an enemy");
                 } else {
+                    lives--;
+                    Debug.LogFormat("Hit by an enemy! Lives: {0}", lives);
                     transform.position = startPosition;
                     rb2D.linearVelocity = Vector2.zero;
                     rb2D.angularVelocity = 0f;
-                    Debug.Log("Game over");
                 }
             }
         }
