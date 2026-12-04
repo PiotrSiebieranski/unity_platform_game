@@ -15,11 +15,13 @@ namespace Game {
         private Animator animator;
         private SpriteRenderer spriteRenderer;
         private Rigidbody2D rb2D;
+        private Vector2 startPosition;
 
         private void Awake() {
             animator = GetComponent<Animator>();
             rb2D = GetComponent<Rigidbody2D>();
             spriteRenderer = GetComponent<SpriteRenderer>();
+            startPosition = transform.position;
         }
 
         private void Update() {
@@ -66,6 +68,15 @@ namespace Game {
             if (col.CompareTag("Bonus")) {
                 Debug.Log("Bonus");
                 col.gameObject.SetActive(false);
+            } else if (col.CompareTag("Enemy")) {
+                if (transform.position.y > col.transform.position.y) {
+                    Debug.Log("Killed an enemy");
+                } else {
+                    transform.position = startPosition;
+                    rb2D.linearVelocity = Vector2.zero;
+                    rb2D.angularVelocity = 0f;
+                    Debug.Log("Game over");
+                }
             }
         }
     }
