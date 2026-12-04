@@ -9,11 +9,11 @@ namespace Game {
         [Range(0.1f, 17.0f)] [SerializeField] private float moveSpeed = 0.6f;
         [SerializeField] private float jumpForce = 6.0f;
         [SerializeField] private LayerMask groundLayer;
-        private Animator animator;
-        private bool isRunning = false;
-        private SpriteRenderer spriteRenderer;
 
-        const float rayLength = 1.5f;
+        private const float RayLength = 1.5f;
+
+        private Animator animator;
+        private SpriteRenderer spriteRenderer;
         private Rigidbody2D rb2D;
 
         private void Awake() {
@@ -22,41 +22,51 @@ namespace Game {
             spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start() {}
+        private void Update() {
+            int direction = GetMoveDirection();
+            bool isRunning = direction != 0;
 
-        // Update is called once per frame
-        void Update() {
-            isRunning = false;
-            var h = Input.GetAxisRaw("Horizontal");
-            transform.Translate(h * moveSpeed * Time.deltaTime, 0f, 0f, Space.World);
-            isRunning = (Mathf.Abs(h) > 1 / 100);
+            transform.Translate(direction * moveSpeed * Time.deltaTime, 0f, 0f, Space.World);
 
             if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space))
                 Jump();
 
-            Debug.DrawRay(transform.position, rayLength * Vector2.down, Color.white, 0.33f, false);
+            Debug.DrawRay(transform.position, RayLength * Vector2.down, Color.white, 0.33f, false);
 
             animator.SetBool("isGrounded", IsGrounded());
             animator.SetBool("isRunning", isRunning);
 
-            spriteRenderer.flipX = h < 0;
-
-            
-
-           
+            if (isRunning)
+                spriteRenderer.flipX = direction < 0;
         }
 
-        bool IsGrounded() {
-            return Physics2D.Raycast(this.transform.position, Vector2.down, rayLength, groundLayer.value);
+        private int GetMoveDirection() {
+            int direction = 0;
+
+            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
+                direction -= 1;
+            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
+                direction += 1;
+
+            return direction;
         }
-        
-        void Jump() {
+
+        private bool IsGrounded() {
+            return Physics2D.Raycast(transform.position, Vector2.down, RayLength, groundLayer.value);
+        }
+
+        private void Jump() {
             if (IsGrounded()) {
                 rb2D.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
                 Debug.Log("Jumping");
             }
         }
-    }
 
+        private void OnTriggerEnter2D(Collider2D col) {
+            if (col.CompareTag("Bonus")) {
+                Debug.Log("Bonus");
+                col.gameObject.SetActive(false);
+            }
+        }
+    }
 }
