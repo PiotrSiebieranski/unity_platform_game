@@ -26,6 +26,7 @@ namespace Game {
         }
 
         private void Update() {
+            if (GameManager.instance.currentGameState != GameState.GAME) return;
             int direction = GetMoveDirection();
             bool isRunning = direction != 0;
 
@@ -75,7 +76,8 @@ namespace Game {
 
         private void OnTriggerEnter2D(Collider2D col) {
             if (col.CompareTag("Bonus")) {
-                Debug.Log("Bonus");
+                GameManager.instance.AddPoints(10);
+                // Debug.Log("Bonus");
                 col.gameObject.SetActive(false);
             } else if (col.CompareTag("Heart")) {
                 lives++;
@@ -88,6 +90,9 @@ namespace Game {
                     LoseLife();
             } else if (col.CompareTag("FallCollider")) {
                 LoseLife();
+            } else if (col.CompareTag("Finish")) {
+                Debug.Log("Level completed!");
+                GameManager.instance.LevelCompleted();
             }
         }
     }
